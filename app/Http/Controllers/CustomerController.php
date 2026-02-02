@@ -37,17 +37,22 @@ class CustomerController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Customer $customer)
     {
-        //
+        return response()->json($customer, 200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Customer $customer)
     {
-        //
+        // $customer->name = $request->name;
+        // $customer->email = $request->email;
+        // $customer->phone = $request->phone;
+        // $customer->address = $request->address;
+        $customer->update($request->all());
+        return response()->json("Customer has updated successfully", 200);
     }
 
     /**
@@ -55,6 +60,8 @@ class CustomerController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $customer= Customer::find($id);
+        $customer->delete();
+        return response()->json("Customer has deleted");
     }
 }
