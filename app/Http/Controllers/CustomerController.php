@@ -25,14 +25,24 @@ class CustomerController extends Controller
             'email' => 'required|email',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
+            // 'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
-        $customer = Customer::create([
+
+        $imgname = "";
+            if ($request->hasFile("photo")) {
+                $imgname = $request->name . "." . $request->file("photo")->extension();
+                $request->file("photo")->storeAs("photo/customer", $imgname, "public");
+
+            }
+
+        Customer::create([
             'name' => $validatedData['name'],
             'email' => $validatedData['email'],
             'phone' => $validatedData['phone'] ?? null,
             'address' => $validatedData['address'] ?? null,
+            'photo' => $imgname
         ]);
-        return response()->json($customer, 201);
+        return response()->json("customer created successfully", 201);
     }
 
     /**
